@@ -314,7 +314,7 @@ user's information.`
   }
   ```
 
-`Successful Response: No products created`
+`Successful Response: No posts created`
 
 - Status Code: `200`
 - Headers:
@@ -324,7 +324,7 @@ user's information.`
 - Body:
   ```json
   {
-    "message": "You have not created any items."
+    "message": "User has no posts."
   }
   ```
 
@@ -376,7 +376,7 @@ user's information.`
   - Body:
     ```json
     {
-      "message": "Post couldn't be found"
+      "message": "Post not found."
     }
     ```
 
@@ -491,7 +491,7 @@ user's information.`
 
   ```json
   {
-    "message": "Post not found"
+    "message": "Post not found."
   }
   ```
 
@@ -516,7 +516,7 @@ user's information.`
 
   ```json
   {
-    "message": "Successfully deleted"
+    "message": "Successfully deleted."
   }
   ```
 
@@ -532,3 +532,326 @@ user's information.`
     "message": "Post couldn't be found"
   }
   ```
+
+# Communities
+
+## Get all Commuunites
+
+`Returns all communities.`
+
+- Require Authentication: false
+- Request
+  - Method: `GET`
+  - URL: `/api/communities`
+  - Body: none
+
+`Successful Response`
+
+- Status Code: 200
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "Communities": [
+        {
+            "id": 1,
+            "userId": 1,
+            "name": "Programming",
+            "description": "Explore the world of coding and programming at Programming. Share your projects, seek advice, and engage with a community of fellow developers. Whether you're a seasoned coder or just starting, this is the place to discuss languages, frameworks, and everything in between. Let's code together!",
+            "createdAt": "2024-01-30T06:15:51.839Z",
+            "updatedAt": "2024-01-30T06:15:51.839Z",
+            "User": {
+            "id": 1,
+            "username": "Demo-lition",
+            "profileImg": "example.jpg"
+            }
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "name": "WorldNews",
+            "description": "Stay informed and join the conversation on global events at WorldNews. Discuss breaking news, share perspectives, and engage with a diverse community. From politics to cultural events, this subreddit is your hub for staying connected to the world. Explore different viewpoints and contribute to the ongoing dialogue on the latest happenings worldwide.",
+            "createdAt": "2024-01-30T06:15:51.839Z",
+            "updatedAt": "2024-01-30T06:15:51.839Z",
+            "User": {
+            "id": 1,
+            "username": "Demo-lition",
+            "profileImg": "example.jpg"
+            }
+        },
+    ]
+  }
+  ```
+`Error Response: No communities found.`
+
+- Status Code: `200`
+- Headers:
+
+  - Content-Type: application/json
+
+- Body:
+  ```json
+  {
+    "message": "There are currently no communities."
+  }
+  ```
+
+## Get all Commuunites of the Current User
+
+`Returns all the Communities created by the current user.`
+
+- Require Authentication: True
+- Request
+  - Method: `GET`
+  - URL: `/api/communities/user`
+  - Body: none
+
+`Successful Response`
+
+- Status Code: 200
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "Communities": [
+        {
+            "id": 1,
+            "userId": 1,
+            "name": "Programming",
+            "description": "Explore the world of coding and programming at Programming. Share your projects, seek advice, and engage with a community of fellow developers. Whether you're a seasoned coder or just starting, this is the place to discuss languages, frameworks, and everything in between. Let's code together!",
+            "createdAt": "2024-01-30T06:15:51.839Z",
+            "updatedAt": "2024-01-30T06:15:51.839Z"
+        },
+        {
+            "id": 2,
+            "userId": 1,
+            "name": "WorldNews",
+            "description": "Stay informed and join the conversation on global events at WorldNews. Discuss breaking news, share perspectives, and engage with a diverse community. From politics to cultural events, this subreddit is your hub for staying connected to the world. Explore different viewpoints and contribute to the ongoing dialogue on the latest happenings worldwide.",
+            "createdAt": "2024-01-30T06:15:51.839Z",
+            "updatedAt": "2024-01-30T06:15:51.839Z"
+        },
+    ]
+  }
+  ```
+`Error Response: No Communities created by user`
+
+- Status Code: `200`
+- Headers:
+
+  - Content-Type: application/json
+
+- Body:
+  ```json
+  {
+    "message": "User has no communities."
+  }
+  ```
+
+## Get Community by id
+
+`Returns the Community that belongs to a specified id.`
+
+- Require Authentication: False
+- Request
+  - Method: `GET`
+  - URL: `/api/communities/<int:communityId>`
+  - Body: none
+
+`Successful Response`
+
+- Status Code: `200`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+    {
+        "id": 1,
+        "userId": 1,
+        "name": "Programming",
+        "description": "Explore the world of coding and programming at Programming. Share your projects, seek advice, and engage with a community of fellow developers. Whether you're a seasoned coder or just starting, this is the place to discuss languages, frameworks, and everything in between. Let's code together!",
+        "createdAt": "2024-01-30T06:15:51.839Z",
+        "updatedAt": "2024-01-30T06:15:51.839Z",
+        "posts": [...{}]
+    }
+  ```
+
+`Error response: Couldn't find a Community with the specified id`
+
+- Status Code: `404`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Community not found"
+  }
+  ```
+
+## Create a Community
+
+`Create and return a new Community.`
+
+- Require Authentication: True
+- Request
+
+  - Method: `POST`
+  - URL: `/api/communities/new`
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "name": "MushroomID",
+      "description": "Post a picture to have your mushrooms identified. The clearer the picture the better and please include state or region found to help the community identify them easier."
+    }
+    ```
+
+`Successful Response`
+
+- Status Code: `201`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "createdAt":"2024-02-05T19:39:15.825Z",
+    "description":"Post a picture to have your mushrooms identified. The clearer the picture the better and please include state or region found to help the community identify them easier.",
+    "id":18,
+    "name":"mushroom",
+    "updatedAt":"2024-02-05T19:39:15.825Z",
+    "userId":1
+  }
+  ```
+
+`Error Response: Body validation errors`
+
+- Status Code: `400`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+    "errors": {
+      "name": "name cannot contain spaces.",
+      "description": "description must be longer than 5 characters."
+    }
+  }
+  ```
+
+
+## Edit a Community
+
+`Update and return an existing Community.`
+
+- Require Authentication: True
+- Require proper authorization: Community must belong to the current user
+- Request
+
+  - Method: `PUT`
+  - URL: `/api/communities/<int:communityId>`
+  - Headers:
+    - Content-Type: application/json
+  - Body:
+
+    ```json
+    {
+      "description": "A place to post rules or suggestions for posts related to this community.",
+    }
+    ```
+
+`Successful Response`
+
+- Status Code: `200`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "createdAt":"2024-02-05T19:43:34.061Z",
+    "description":"A place to post rules or suggestions for posts related to this community.",
+    "id":19,
+    "name":"mushroomId",
+    "posts":[...{}],
+    "updatedAt":"2024-02-05T20:15:22.191Z",
+    "userId":1
+  }
+  ```
+
+`Error Response: Body validation errors`
+
+- Status Code: `400`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Bad Request", // (or "Validation error" if generated by Sequelize),
+    "errors": {
+      "description": "Description must be longer than 5 characters.",
+    }
+  }
+  ```
+
+`Error response: Couldn't find a Community with the specified id`
+
+- Status Code: `404`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Community not found."
+  }
+  ```
+
+
+## Delete a Community
+
+`Delete an existing Community.`
+
+- Require Authentication: True
+- Require proper authorization: Community must belong to the current user
+- Request
+  - Method: `DELETE`
+  - URL: `/api/communities/<int:communityId>`
+  - Body: none
+
+`Successful Response`
+
+- Status Code: `200`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Successfully deleted"
+  }
+  ```
+
+`Error response: Couldn't find a Community with the specified id`
+
+- Status Code: `404`
+- Headers:
+  - Content-Type: application/json
+- Body:
+
+  ```json
+  {
+    "message": "Community not found."
+  }
+  ```
+
