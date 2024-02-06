@@ -1,1 +1,1 @@
-<img width="786" alt="Screenshot 2023-12-05 233032" src="https://github.com/Calderon1199/InstaChat/assets/109112847/13087d3a-85c3-4275-bc28-dbeb87ecdc46">
+<img width="1062" alt="Screenshot 2024-02-05 214926" src="https://github.com/Calderon1199/TheInternets/assets/109112847/8f85eb70-0ba6-41b4-8241-86884af7e149">
